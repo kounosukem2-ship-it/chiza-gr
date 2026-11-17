@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>グループ就業確認表</title>
+
+  <!-- アイコン（このHTMLと同じフォルダに、下の画像ファイルを置いてください） -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="就業管理">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <iframe id="frame" title="グループ就業確認表"></iframe>
+
+  <script>
+    // ★ ここに、表示したいウェブページのURL（GASの場合は末尾が /exec のもの）を書いてください
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzYC7R1oc0vlYSVBUNAXED5URm6rOc9MgDE_Jdt9y0y3JCzffFHhUX4pA9eCpCaYkri/exec';
+
+    // このHTMLを開くときのURLに付けたパラメータ（例: ?view=calendar）は、そのまま転送します
+    const u = new URL(GAS_URL);
+    new URLSearchParams(location.search).forEach(function (value, key) {
+      u.searchParams.set(key, value);
+    });
+    document.getElementById('frame').src = u.toString();
+  </script>
+</body>
+</html>
