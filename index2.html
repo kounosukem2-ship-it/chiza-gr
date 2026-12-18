@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#3d5272">
+  <title>就業確認・緊急連絡</title>
+
+  <!-- アイコン（index.html と同じ画像ファイルを使います） -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="就業・連絡">
+
+  <style>
+    html, body { height: 100%; margin: 0; background: #3d5272; }
+    body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+    #msg {
+      display: none; color: #fff; text-align: center; padding: 60px 24px; line-height: 1.8;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="frame" title="就業確認・緊急連絡" allow="clipboard-write"></iframe>
+  <div id="msg"></div>
+
+  <script>
+    // ★ ここに、就業確認・緊急連絡アプリの GAS のURL（末尾が /exec のもの）を書いてください
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbx1fE-6skihc33b1rP_zm4MMki8s-5TnGXqX3HY8R7IRvqQTp3bLxAn9yZJ6ebLssYx/exec';
+
+    // 個人用URLの ?u=トークン を読む。
+    // 付いていなければ、この端末で前回使ったトークンを使う（ホーム画面から開いたときの保険）
+    const params = new URLSearchParams(location.search);
+    let token = params.get('u');
+    try {
+      if (token) localStorage.setItem('app_token', token);
+      else token = localStorage.getItem('app_token');
+    } catch (e) { /* 保存できない環境では何もしない */ }
+
+    function showMsg(text) {
+      document.getElementById('frame').style.display = 'none';
+      const m = document.getElementById('msg');
+      m.textContent = text;
+      m.style.display = 'block';
+    }
+
+    if (GAS_URL.indexOf('XXXX') >= 0) {
+      showMsg('管理者へ：index2.html の GAS_URL を設定してください。');
+    } else if (!token) {
+      showMsg('配布された個人用URLから開いてください。');
+    } else {
+      // ?u= 以外のパラメータも、そのままGASへ転送する
+      const u = new URL(GAS_URL);
+      params.forEach(function (value, key) { u.searchParams.set(key, value); });
+      u.searchParams.set('u', token);
+      document.getElementById('frame').src = u.toString();
+    }
+  </script>
+</body>
+</html>
