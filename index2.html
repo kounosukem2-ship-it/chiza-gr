@@ -29,15 +29,17 @@
 
   <script>
     // ★ ここに、就業確認・緊急連絡アプリの GAS のURL（末尾が /exec のもの）を書いてください
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbx1fE-6skihc33b1rP_zm4MMki8s-5TnGXqX3HY8R7IRvqQTp3bLxAn9yZJ6ebLssYx/exec';
+    const GAS_URL = 'https://script.google.com/macros/s/XXXX/exec';
 
     // 個人用URLの ?u=トークン を読む。
     // 付いていなければ、この端末で前回使ったトークンを使う（ホーム画面から開いたときの保険）
+    // 保存名にページの場所を含めて、同じGitHubアカウントの別部署用ページと混ざらないようにする
+    const KEY = 'app_token:' + location.pathname;
     const params = new URLSearchParams(location.search);
     let token = params.get('u');
     try {
-      if (token) localStorage.setItem('app_token', token);
-      else token = localStorage.getItem('app_token');
+      if (token) localStorage.setItem(KEY, token);
+      else token = localStorage.getItem(KEY);
     } catch (e) { /* 保存できない環境では何もしない */ }
 
     function showMsg(text) {
